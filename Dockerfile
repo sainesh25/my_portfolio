@@ -1,6 +1,6 @@
 # ---------- Stage 1: Build ----------
 # Use an official Node.js runtime as a parent image.
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 
 # Set the working directory in the container.
 WORKDIR /app
@@ -19,7 +19,7 @@ RUN npm run build
 
 # ---------- Stage 2: Production Image ----------
 # Use a smaller Node.js image for the runtime.
-FROM node:18-alpine AS runner
+FROM node:22-alpine AS runner
 
 # Set NODE_ENV to production for optimizations.
 ENV NODE_ENV=production
